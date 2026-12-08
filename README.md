@@ -73,15 +73,21 @@ When prompted for a password, paste your personal access token you created in st
 - Use your PAT, not your GitHub password.
 - Verify the token is unexpired, belongs to the correct account, includes this repository, and has Contents: Read and write.
 - Manage or replace tokens at https://github.com/settings/personal-access-tokens.
-- If Git is using an old token, configure Keychain, then clear the cached credential for this repository:
 
 ```bash
-printf 'protocol=https\nhost=github.com\nusername=USERNAME\npath=USERNAME/REPOSITORY.git\n\n' | git credential reject
+git remote set-url origin https://USERNAME@github.com/USERNAME/portfolio.git
+git config --local credential.username USERNAME
+git config --local credential.useHttpPath true
+git -c credential.helper= push -u origin main
+```
+Paste the valid PAT at the password prompt. 
+
+If that works then save the credentials
+```bash
+git config --local --replace-all credential.helper ""
+git config --local --add credential.helper osxkeychain
 git push -u origin main
 ```
-
-Paste the valid PAT at the password prompt. Use the actual repository owner in the `path` field. For organization repositories, check token approval if needed.
-
 ### GH007: Your push would publish a private email address
 
 Use your GitHub no-reply email.
