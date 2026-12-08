@@ -29,7 +29,7 @@ git remote add origin https://USERNAME@github.com/USERNAME/REPOSITORY.git
 ```
 
 ## 3.  Create a GitHub Personal Access Token (PAT)
-Create a token for the selected repo, add 
+[Create a token](https://github.com/settings/personal-access-tokens) for the selected repo, add 
 | Setting | Recommended value |
 |---|---|
 | Token name | Project name - Mac |
